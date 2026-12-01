@@ -117,7 +117,8 @@ class TestReport(unittest.TestCase):
         trend = next(v for v in visuals if v["type"] == "trend")
         self.assertEqual(trend["category"], "_Granularidade[Granularidade]")   # Mês · Trimestre · Ano
         self.assertTrue(trend.get("compare"))                                   # last year
-        self.assertIn("ring", {v["type"] for v in visuals})
+        # the parts of the whole: a ring, or sorted bars when a wider font cuts names in the ring's legend
+        self.assertTrue({"ring", "clusteredBarChart"} & {v["type"] for v in visuals})
         self.assertIn("list", {v["type"] for v in visuals})
         issues = audit_pbip.audit(self.tmp / "v")
         self.assertFalse([i for i in issues if i["severity"] == "BLOCKER"], issues)
