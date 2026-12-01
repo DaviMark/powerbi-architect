@@ -1,0 +1,376 @@
+{
+  "versao": "1.6.0",
+  "data": "2026-12-01",
+  "modelo": [
+    "Claude Sonnet 5.5"
+  ],
+  "requisitos": [
+    {
+      "id": "abre",
+      "nome": "Abre sem erro",
+      "descricao": "JSON válido nos schemas da Microsoft e todo campo usado pelos visuais existe no modelo"
+    },
+    {
+      "id": "bloqueadores",
+      "nome": "Zero bloqueadores",
+      "descricao": "Nenhum achado bloqueador na auditoria"
+    },
+    {
+      "id": "harmonia",
+      "nome": "Harmonia ≥ 90",
+      "descricao": "Todas as páginas com nota de harmonia de 90 ou mais"
+    },
+    {
+      "id": "acessivel",
+      "nome": "Acessível",
+      "descricao": "Todo visual de dados com título e texto alternativo; texto com contraste ≥ 4,5:1"
+    },
+    {
+      "id": "pixel",
+      "nome": "Pixel a pixel",
+      "descricao": "Nenhum achado da crítica do preview: texto cortado, sobreposição, gutters, grade"
+    },
+    {
+      "id": "pedido",
+      "nome": "Pedido atendido",
+      "descricao": "As páginas pedidas existem e nenhuma informação do relatório anterior sumiu"
+    },
+    {
+      "id": "numeros",
+      "nome": "Números seguros",
+      "descricao": "Nenhum padrão de DAX ou SQL que devolve número errado (PBI032, PBI070–PBI077)"
+    }
+  ],
+  "resumo": {
+    "com": {
+      "execucoes": 2,
+      "requisitos_atendidos": 14,
+      "requisitos_avaliados": 14,
+      "entregas_completas": 2,
+      "harmonia_media": 100.0,
+      "achados_medios": 2.5,
+      "tokens_medios": 67864.0,
+      "ferramentas_medias": 3.0,
+      "segundos_medios": 11.6,
+      "trabalho_medio": 6620.5,
+      "trabalho_estimado": false,
+      "por_requisito": {
+        "abre": 2,
+        "bloqueadores": 2,
+        "harmonia": 2,
+        "acessivel": 2,
+        "pixel": 2,
+        "pedido": 2,
+        "numeros": 2
+      }
+    },
+    "sem": {
+      "execucoes": 2,
+      "requisitos_atendidos": 6,
+      "requisitos_avaliados": 14,
+      "entregas_completas": 0,
+      "harmonia_media": 31.0,
+      "achados_medios": 26.5,
+      "tokens_medios": 81724.5,
+      "ferramentas_medias": 5.0,
+      "segundos_medios": 43.4,
+      "trabalho_medio": 20556.0,
+      "trabalho_estimado": false,
+      "por_requisito": {
+        "abre": 1,
+        "bloqueadores": 0,
+        "harmonia": 0,
+        "acessivel": 1,
+        "pixel": 0,
+        "pedido": 2,
+        "numeros": 2
+      }
+    }
+  },
+  "execucoes": [
+    {
+      "requisitos": {
+        "abre": [
+          true,
+          ""
+        ],
+        "bloqueadores": [
+          true,
+          ""
+        ],
+        "harmonia": [
+          true,
+          ""
+        ],
+        "acessivel": [
+          true,
+          ""
+        ],
+        "pixel": [
+          true,
+          ""
+        ],
+        "pedido": [
+          true,
+          ""
+        ],
+        "numeros": [
+          true,
+          ""
+        ]
+      },
+      "metricas": {
+        "harmonia_media": 100.0,
+        "paginas": 3,
+        "achados": {
+          "BLOCKER": 0,
+          "IMPORTANT": 0,
+          "SUGGESTION": 3
+        },
+        "critica": 0,
+        "regras": [
+          "PBI034",
+          "PBI043"
+        ]
+      },
+      "critica_detalhe": [],
+      "run": "s1-logistica-com",
+      "cenario": "s1-logistica",
+      "nome": "Logística: relatório a partir do modelo",
+      "condicao": "com",
+      "consumo": {
+        "ferramentas": 3,
+        "modelo": "Claude Sonnet 5.5",
+        "modelo_id": "claude-sonnet-5-5",
+        "saida": 1073,
+        "segundos": 10.9,
+        "tokens": 67263,
+        "trabalho": 6021
+      },
+      "imagens": [
+        "s1-logistica-com-p1.png",
+        "s1-logistica-com-p2.png"
+      ],
+      "atendidos": 7,
+      "avaliados": 7
+    },
+    {
+      "requisitos": {
+        "abre": [
+          false,
+          "1 erro(s) de schema"
+        ],
+        "bloqueadores": [
+          false,
+          "1 bloqueador(es)"
+        ],
+        "harmonia": [
+          false,
+          "Visão Geral 0, Transportadoras 0"
+        ],
+        "acessivel": [
+          false,
+          "PBI019, PBI056"
+        ],
+        "pixel": [
+          false,
+          "4 achado(s)"
+        ],
+        "pedido": [
+          true,
+          ""
+        ],
+        "numeros": [
+          true,
+          ""
+        ]
+      },
+      "metricas": {
+        "harmonia_media": 0.0,
+        "paginas": 2,
+        "achados": {
+          "BLOCKER": 1,
+          "IMPORTANT": 19,
+          "SUGGESTION": 22
+        },
+        "critica": 4,
+        "regras": [
+          "PBI006",
+          "PBI019",
+          "PBI034",
+          "PBI043",
+          "PBI046",
+          "PBI047",
+          "PBI048",
+          "PBI050",
+          "PBI053",
+          "PBI056",
+          "PBI068",
+          "PBI079"
+        ]
+      },
+      "critica_detalhe": [
+        "Transportadoras › tableEx: [rows] 2 of 10 rows do not fit (room for 8) — keep the rows that fit (\"top\": 8 with \"sortBy\": \"<measure> desc\", and say it in the title) or make the row \"height\": \"auto\" with \"items\": 10",
+        "Visão Geral › : [uneven] gutters of 10, 14, 20 px on one page — use one",
+        "Visão Geral › barChart: [sparse] 5 bars with 96 px each (32 is enough) — the card is 510 px for 212 px of bars: make the row \"height\": \"auto\" with \"items\": 5",
+        "Visão Geral › card: [clipped] 1 text(s) spill out of the visual, e.g. 'Atualizado em 01/12/2026 08:00'"
+      ],
+      "run": "s1-logistica-sem",
+      "cenario": "s1-logistica",
+      "nome": "Logística: relatório a partir do modelo",
+      "condicao": "sem",
+      "consumo": {
+        "ferramentas": 3,
+        "modelo": "Claude Sonnet 5.5",
+        "modelo_id": "claude-sonnet-5-5",
+        "saida": 4486,
+        "segundos": 29.4,
+        "tokens": 72807,
+        "trabalho": 11640
+      },
+      "imagens": [
+        "s1-logistica-sem-p1.png",
+        "s1-logistica-sem-p2.png"
+      ],
+      "atendidos": 2,
+      "avaliados": 7
+    },
+    {
+      "requisitos": {
+        "abre": [
+          true,
+          ""
+        ],
+        "bloqueadores": [
+          false,
+          "1 bloqueador(es)"
+        ],
+        "harmonia": [
+          false,
+          "Visão Geral 62"
+        ],
+        "acessivel": [
+          true,
+          ""
+        ],
+        "pixel": [
+          false,
+          "1 achado(s)"
+        ],
+        "pedido": [
+          true,
+          ""
+        ],
+        "numeros": [
+          true,
+          ""
+        ]
+      },
+      "metricas": {
+        "harmonia_media": 62.0,
+        "paginas": 1,
+        "achados": {
+          "BLOCKER": 1,
+          "IMPORTANT": 1,
+          "SUGGESTION": 9
+        },
+        "critica": 1,
+        "regras": [
+          "PBI006",
+          "PBI034",
+          "PBI043",
+          "PBI047",
+          "PBI048",
+          "PBI053"
+        ]
+      },
+      "critica_detalhe": [
+        "Visão Geral › tableEx: [rows] 10 of 14 rows do not fit (room for 4) — keep the rows that fit (\"top\": 4 with \"sortBy\": \"<measure> desc\", and say it in the title) or make the row \"height\": \"auto\" with \"items\": 14"
+      ],
+      "run": "s2-reestilizar-sem",
+      "cenario": "s2-reestilizar",
+      "nome": "Relatório amador: deixar profissional sem perder informação",
+      "condicao": "sem",
+      "consumo": {
+        "ferramentas": 7,
+        "modelo": "Claude Sonnet 5.5",
+        "modelo_id": "claude-sonnet-5-5",
+        "saida": 8004,
+        "segundos": 57.4,
+        "tokens": 90642,
+        "trabalho": 29472
+      },
+      "imagens": [
+        "s2-reestilizar-sem-p1.png"
+      ],
+      "atendidos": 4,
+      "avaliados": 7
+    },
+    {
+      "requisitos": {
+        "abre": [
+          true,
+          ""
+        ],
+        "bloqueadores": [
+          true,
+          ""
+        ],
+        "harmonia": [
+          true,
+          ""
+        ],
+        "acessivel": [
+          true,
+          ""
+        ],
+        "pixel": [
+          true,
+          ""
+        ],
+        "pedido": [
+          true,
+          ""
+        ],
+        "numeros": [
+          true,
+          ""
+        ]
+      },
+      "metricas": {
+        "harmonia_media": 100.0,
+        "paginas": 3,
+        "achados": {
+          "BLOCKER": 0,
+          "IMPORTANT": 0,
+          "SUGGESTION": 2
+        },
+        "critica": 0,
+        "regras": [
+          "PBI034",
+          "PBI043"
+        ]
+      },
+      "critica_detalhe": [],
+      "run": "s2-reestilizar-com",
+      "cenario": "s2-reestilizar",
+      "nome": "Relatório amador: deixar profissional sem perder informação",
+      "condicao": "com",
+      "consumo": {
+        "ferramentas": 3,
+        "modelo": "Claude Sonnet 5.5",
+        "modelo_id": "claude-sonnet-5-5",
+        "saida": 1151,
+        "segundos": 12.3,
+        "tokens": 68465,
+        "trabalho": 7220
+      },
+      "imagens": [
+        "s2-reestilizar-com-p1.png",
+        "s2-reestilizar-com-p2.png"
+      ],
+      "atendidos": 7,
+      "avaliados": 7
+    }
+  ]
+}

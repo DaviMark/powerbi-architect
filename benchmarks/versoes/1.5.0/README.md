@@ -29,6 +29,6 @@ Medido em 2026-11-24, com Claude Sonnet 5.5 nas duas condições. Página com gr
 | Cenário | Condição | Requisitos | Harmonia | Tokens | O que faltou |
 |---|---|---|---|---|---|
 | Logística: relatório a partir do modelo | com a skill | 7/7 | 100 | 94.472 | — |
-| Logística: relatório a partir do modelo | sem a skill | 2/7 | 0 | 68.489 | abre: 3 erro(s) de schema; bloqueadores: 1 bloqueador(es); harmonia: Visão geral 0, Transportadoras 0; acessivel: PBI019, PBI056; pixel: 8 achado(s) |
+| Logística: relatório a partir do modelo | sem a skill | 2/7 | 0 | 68.489 | abre: 3 erro(s) de schema; bloqueadores: 1 bloqueador(es); harmonia: Visão geral 0, Transportadoras 0; acessivel: PBI019, PBI056; pixel: 9 achado(s) |
 | Relatório amador: deixar profissional sem perder informação | sem a skill | 2/7 | 0 | 69.515 | abre: 2 erro(s) de schema; bloqueadores: 1 bloqueador(es); harmonia: Painel de Cobrança 0; acessivel: PBI019; pixel: 1 achado(s) |
 | Relatório amador: deixar profissional sem perder informação | com a skill | 7/7 | 100 | 97.156 | — |

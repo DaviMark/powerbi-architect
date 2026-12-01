@@ -1,0 +1,182 @@
+{
+ "app": "Contas Receber",
+ "measures": "_Medidas",
+ "slicers": [
+  "dm_cliente[Segmento]"
+ ],
+ "pages": [
+  {
+   "name": "Visão Geral",
+   "id": "legado",
+   "icon": "layout-dashboard",
+   "rows": [
+    {
+     "height": 104,
+     "visuals": [
+      {
+       "type": "kpiCard",
+       "measure": "Valor Aberto",
+       "label": "Valor aberto",
+       "alt": "Valor aberto no último período, com a variação e a tendência",
+       "trend": "dm_calendario[Ano-Mês]",
+       "id": "k1"
+      },
+      {
+       "type": "kpiCard",
+       "measure": "Valor Vencido",
+       "label": "Valor vencido",
+       "alt": "Valor vencido no último período, com a variação e a tendência",
+       "trend": "dm_calendario[Ano-Mês]",
+       "higherIsBetter": false,
+       "id": "k2"
+      },
+      {
+       "type": "kpiCard",
+       "measure": "% Vencido",
+       "label": "% vencido",
+       "alt": "% vencido no último período, com a variação e a tendência",
+       "trend": "dm_calendario[Ano-Mês]",
+       "reference": "Meta % Vencido",
+       "higherIsBetter": false,
+       "id": "k3"
+      },
+      {
+       "type": "kpiCard",
+       "measure": "Atraso Médio (dias)",
+       "label": "Atraso médio (dias)",
+       "alt": "Atraso médio (dias) no último período, com a variação e a tendência",
+       "trend": "dm_calendario[Ano-Mês]",
+       "reference": "Meta Dias Atraso",
+       "higherIsBetter": false,
+       "id": "k4"
+      }
+     ]
+    },
+    {
+     "height": 280,
+     "split": [
+      4,
+      7
+     ],
+     "visuals": [
+      {
+       "type": "clusteredBarChart",
+       "category": "dm_regional[Regional]",
+       "values": [
+        "Valor Vencido"
+       ],
+       "sort": "desc",
+       "title": "Valor vencido por regional",
+       "alt": "Valor Vencido por Regional",
+       "id": "pizza"
+      },
+      {
+       "type": "lineChart",
+       "category": "dm_calendario[Ano-Mês]",
+       "values": [
+        "Valor Vencido"
+       ],
+       "sort": "category",
+       "alt": "Valor Vencido por Ano-Mês",
+       "id": "linha",
+       "titleMeasure": "Titulo Vencido"
+      }
+     ]
+    },
+    {
+     "height": 200,
+     "visuals": [
+      {
+       "type": "tableEx",
+       "columns": [
+        "dm_cliente[Cliente]",
+        "Valor Vencido",
+        "% Vencido"
+       ],
+       "title": "Os 5 clientes com mais valor vencido",
+       "alt": "Clientes",
+       "id": "tabela",
+       "sortBy": "Valor Vencido desc",
+       "highlight": {
+        "column": "% Vencido",
+        "colorMeasure": "Cor % Vencido"
+       },
+       "top": 5
+      }
+     ]
+    }
+   ],
+   "section": "Painéis",
+   "tabs": "_Granularidade[Granularidade]"
+  },
+  {
+   "name": "Clientes",
+   "icon": "list-details",
+   "rows": [
+    {
+     "height": 616,
+     "visuals": [
+      {
+       "type": "tableEx",
+       "columns": [
+        "dm_cliente[Cliente]",
+        "Valor Vencido",
+        "% Vencido"
+       ],
+       "title": "Todos os clientes, por valor vencido",
+       "alt": "Clientes",
+       "sortBy": "Valor Vencido desc",
+       "highlight": {
+        "column": "% Vencido",
+        "colorMeasure": "Cor % Vencido"
+       },
+       "key": "lista-completa"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Documentação",
+   "icon": "file-description",
+   "slicers": [],
+   "rows": [
+    {
+     "height": 616,
+     "split": [
+      3,
+      2
+     ],
+     "visuals": [
+      {
+       "type": "tableEx",
+       "key": "medidas",
+       "title": "Medidas",
+       "columns": [
+        "_Documentacao[Pasta]",
+        "_Documentacao[Medida]",
+        "_Documentacao[Descrição]",
+        "_Documentacao[Expressão DAX]"
+       ],
+       "alt": "Catálogo de medidas com pasta, descrição e expressão DAX"
+      },
+      {
+       "type": "tableEx",
+       "key": "cargas",
+       "title": "Cargas",
+       "columns": [
+        "_Cargas[Tabela]",
+        "_Cargas[Descrição]",
+        "_Cargas[Armazenamento]",
+        "_Cargas[Última Carga]"
+       ],
+       "alt": "Tabelas carregadas e data da última carga"
+      }
+     ]
+    }
+   ],
+   "section": "Referência"
+  }
+ ],
+ "updated": "Texto Atualizacao"
+}

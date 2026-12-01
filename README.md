@@ -23,13 +23,14 @@ respondem uma pergunta em três segundos.
 <table>
 <tr>
 <td align="center" width="33%"><h1>100%</h1>dos requisitos cumpridos<br>com a skill</td>
-<td align="center" width="33%"><h1>29%</h1>pela mesma IA<br>sem a skill</td>
-<td align="center" width="33%"><h1>98</h1>de harmonia média<br>nas páginas, contra 5</td>
+<td align="center" width="33%"><h1>43%</h1>pela mesma IA<br>sem a skill</td>
+<td align="center" width="33%"><h1>19%</h1>dos tokens de trabalho da<br>versão anterior, em 12 s</td>
 </tr>
 </table>
 
-<sub>Benchmark da versão 1.5.0: Claude Sonnet 5.5, os mesmos pedidos com e sem a skill, sete requisitos
-conferidos por ferramenta. <a href="https://davimark.github.io/powerbi-architect/">Veja a página completa</a>.</sub>
+<sub>Benchmark da versão 1.6.0: Claude Sonnet 5.5, os mesmos pedidos com e sem a skill, sete requisitos
+conferidos por ferramenta. Um comando (`report.py`) faz o relatório inteiro: 6,6 mil tokens de trabalho
+por relatório, contra cerca de 34 mil na 1.5.0. <a href="https://davimark.github.io/powerbi-architect/">Veja a página completa</a>.</sub>
 
 <br>
 

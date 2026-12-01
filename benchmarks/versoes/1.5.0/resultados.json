@@ -52,6 +52,8 @@
       "tokens_medios": 95814.0,
       "ferramentas_medias": 19.5,
       "segundos_medios": 224.0,
+      "trabalho_medio": 34414.0,
+      "trabalho_estimado": true,
       "por_requisito": {
         "abre": 2,
         "bloqueadores": 2,
@@ -72,6 +74,8 @@
       "tokens_medios": 69002.0,
       "ferramentas_medias": 3.5,
       "segundos_medios": 34.5,
+      "trabalho_medio": 7602.0,
+      "trabalho_estimado": true,
       "por_requisito": {
         "abre": 0,
         "bloqueadores": 0,
@@ -137,7 +141,9 @@
         "ferramentas": 15,
         "modelo": "Claude Sonnet 5.5",
         "segundos": 147.0,
-        "tokens": 94472
+        "tokens": 94472,
+        "trabalho": 33072,
+        "trabalho_estimado": true
       },
       "imagens": [
         "s1-logistica-com-p1.png",
@@ -166,7 +172,7 @@
         ],
         "pixel": [
           false,
-          "8 achado(s)"
+          "9 achado(s)"
         ],
         "pedido": [
           true,
@@ -185,7 +191,7 @@
           "IMPORTANT": 18,
           "SUGGESTION": 30
         },
-        "critica": 8,
+        "critica": 9,
         "regras": [
           "PBI006",
           "PBI019",
@@ -202,10 +208,11 @@
       },
       "critica_detalhe": [
         "Transportadoras › barChart: [loose] 85 px from its neighbour — use the 16 px gutter",
-        "Transportadoras › card: [clipped] 1 text(s) spill out of the visual, e.g. 'Atualizado em 21/11/2026 08:00'",
+        "Transportadoras › card: [clipped] 1 text(s) spill out of the visual, e.g. 'Atualizado em 01/12/2026 08:00'",
+        "Transportadoras › tableEx: [rows] 3 of 10 rows do not fit (room for 7) — keep the rows that fit (\"top\": 7 with \"sortBy\": \"<measure> desc\", and say it in the title) or make the row \"height\": \"auto\" with \"items\": 10",
         "Transportadoras › textbox: [clipped] 1 text(s) spill out of the visual, e.g. 'Prazo, devolução e custo por transportad'",
         "Visão geral › barChart: [sparse] 5 bars with 82 px each (32 is enough) — the card is 440 px for 212 px of bars: make the row \"height\": \"auto\" with \"items\": 5",
-        "Visão geral › card: [clipped] 1 text(s) spill out of the visual, e.g. 'Atualizado em 21/11/2026 08:00'",
+        "Visão geral › card: [clipped] 1 text(s) spill out of the visual, e.g. 'Atualizado em 01/12/2026 08:00'",
         "Visão geral › card: [loose] 60 px from its neighbour — use the 16 px gutter",
         "Visão geral › card: [loose] 85 px from its neighbour — use the 16 px gutter",
         "Visão geral › textbox: [clipped] 1 text(s) spill out of the visual, e.g. 'Diretoria de logística · entregas por da'"
@@ -218,7 +225,9 @@
         "ferramentas": 3,
         "modelo": "Claude Sonnet 5.5",
         "segundos": 35.0,
-        "tokens": 68489
+        "tokens": 68489,
+        "trabalho": 7089,
+        "trabalho_estimado": true
       },
       "imagens": [
         "s1-logistica-sem-p1.png",
@@ -288,7 +297,9 @@
         "ferramentas": 4,
         "modelo": "Claude Sonnet 5.5",
         "segundos": 34.0,
-        "tokens": 69515
+        "tokens": 69515,
+        "trabalho": 8115,
+        "trabalho_estimado": true
       },
       "imagens": [
         "s2-reestilizar-sem-p1.png"
@@ -350,7 +361,9 @@
         "ferramentas": 24,
         "modelo": "Claude Sonnet 5.5",
         "segundos": 301.0,
-        "tokens": 97156
+        "tokens": 97156,
+        "trabalho": 35756,
+        "trabalho_estimado": true
       },
       "imagens": [
         "s2-reestilizar-com-p1.png",
