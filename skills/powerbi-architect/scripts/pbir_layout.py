@@ -59,7 +59,8 @@ Shell options: spec "subtitle" (under the app name), "source" (sidebar foot), "d
 (two date boxes in the header, where ≤ 2 filters allow); page "section" (sidebar group), "badge": count
 measure beside the page row, "tabs": field-parameter column (Mês · Trimestre · Ano tiles, "tabItems": n),
 "action": {"text", "page"} (a button in the header that opens a page).
-Chart craft: "target": m on lineChart and combo adds the target as a thin grey dashed line;
+Chart craft: "labelWidth": 10-50 on a bar chart is the share of its width the names may take (maxMarginFactor);
+"target": m on lineChart and combo adds the target as a thin grey dashed line;
 combo puts the line on the columns' axis when it has a target ("sameAxis": true/false to choose);
 "target": m on bar and column charts paints the bars below the target red and the rest in the accent
 ("higherIsBetter": false flips it, "belowColor" changes the red); "colorMeasure": m colours each bar from a
@@ -669,6 +670,13 @@ class Builder:
                 objects = {"sentimentColors": [{"properties": {k + "Fill": color(v) for k, v in s.items()}}]}
             if spec.get("target") and t == "lineChart":
                 objects.update(self.target_series(spec["target"]))
+            if spec.get("labelWidth"):
+                if t != "clusteredBarChart":
+                    raise SpecError(f"'labelWidth' widens the names of a bar chart, not of {t}")
+                n = int(spec["labelWidth"])
+                if not 10 <= n <= 50:
+                    raise SpecError(f"'labelWidth' is a percentage of the visual between 10 and 50 (got {n})")
+                objects["categoryAxis"] = [{"properties": {"maxMarginFactor": lit(f"{n}L")}}]
             if spec.get("colorMeasure"):
                 if t not in ("clusteredBarChart", "clusteredColumnChart"):
                     raise SpecError(f"'colorMeasure' works on bar and column charts, not {t}")
@@ -1309,6 +1317,12 @@ class Extractor:
                     out["sort"] = "desc" if direction == "Descending" else "asc"
                 elif AS_CHART[t] == "lineChart":
                     out["sort"] = "category"
+            mm = _prop(vis.get("objects") or {}, "categoryAxis", "maxMarginFactor")
+            if AS_CHART[t] == "clusteredBarChart" and mm is not None:
+                try:
+                    out["labelWidth"] = int(str(_lit(mm)).rstrip("LD"))
+                except ValueError:
+                    pass
             if t == "waterfallChart":
                 sc = (vis.get("objects") or {}).get("sentimentColors")
                 if sc:
