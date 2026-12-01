@@ -1,0 +1,233 @@
+{
+ "app": "Entregas",
+ "measures": "_Medidas",
+ "slicers": [
+  "dm_cidade[Região]"
+ ],
+ "pages": [
+  {
+   "name": "Visão Geral",
+   "icon": "layout-dashboard",
+   "section": "Painéis",
+   "rows": [
+    {
+     "height": 104,
+     "visuals": [
+      {
+       "type": "kpiCard",
+       "measure": "Entregas",
+       "label": "Entregas",
+       "alt": "Entregas no último período, com a variação e a tendência",
+       "trend": "dm_calendario[Ano-Mês]",
+       "key": "kpicard-entregas"
+      },
+      {
+       "type": "kpiCard",
+       "measure": "% No Prazo",
+       "label": "% no prazo",
+       "alt": "% no prazo no último período, com a variação e a tendência",
+       "trend": "dm_calendario[Ano-Mês]",
+       "reference": "Meta % No Prazo",
+       "key": "kpicard-no-prazo"
+      },
+      {
+       "type": "kpiCard",
+       "measure": "% Devolução",
+       "label": "% devolução",
+       "alt": "% devolução no último período, com a variação e a tendência",
+       "trend": "dm_calendario[Ano-Mês]",
+       "higherIsBetter": false,
+       "key": "kpicard-devolucao"
+      },
+      {
+       "type": "kpiCard",
+       "measure": "Custo Frete",
+       "label": "Custo frete",
+       "alt": "Custo frete no último período, com a variação e a tendência",
+       "trend": "dm_calendario[Ano-Mês]",
+       "higherIsBetter": false,
+       "key": "kpicard-custo-frete"
+      }
+     ]
+    },
+    {
+     "height": 228,
+     "split": [
+      3,
+      2
+     ],
+     "visuals": [
+      {
+       "type": "trend",
+       "category": "_Granularidade[Granularidade]",
+       "values": [
+        "Entregas"
+       ],
+       "seriesName": "Entregas",
+       "title": "Entregas por período",
+       "alt": "Entregas por mês, trimestre ou ano, com o ano anterior",
+       "compare": "Entregas AA",
+       "compareName": "Ano anterior",
+       "key": "trend-entregas-granularidade"
+      },
+      {
+       "type": "ring",
+       "category": "dm_cidade[Região]",
+       "values": [
+        "Entregas"
+       ],
+       "sort": "desc",
+       "title": "Entregas por região",
+       "centerNote": "entregas",
+       "alt": "Entregas dividido por região, com o total no centro",
+       "key": "ring-entregas-regiao"
+      }
+     ]
+    },
+    {
+     "height": "fill",
+     "visuals": [
+      {
+       "type": "list",
+       "item": "dm_transportadora[Transportadora]",
+       "values": [
+        "Entregas"
+       ],
+       "sortBy": "Entregas desc",
+       "title": "As 3 transportadoras com mais entregas",
+       "alt": "Transportadoras por entregas, com % no prazo",
+       "top": 3,
+       "detail": "dm_transportadora[Modal]",
+       "progress": "% No Prazo",
+       "key": "list-entregas-transportadora"
+      },
+      {
+       "type": "clusteredBarChart",
+       "category": "dm_cidade[Região]",
+       "values": [
+        "% No Prazo"
+       ],
+       "sort": "desc",
+       "title": "% no prazo por região: vermelho fora da meta",
+       "alt": "% no prazo por região, do maior para o menor; em vermelho, fora da meta",
+       "target": "Meta % No Prazo",
+       "key": "clusteredbarchart-no-prazo-regiao"
+      }
+     ],
+     "split": [
+      3,
+      2
+     ]
+    }
+   ],
+   "tabs": "_Granularidade[Granularidade]",
+   "action": {
+    "text": "Ver transportadoras",
+    "page": "Transportadoras"
+   }
+  },
+  {
+   "name": "Transportadoras",
+   "icon": "list-details",
+   "section": "Painéis",
+   "rows": [
+    {
+     "height": 200,
+     "visuals": [
+      {
+       "type": "clusteredBarChart",
+       "category": "dm_transportadora[Transportadora]",
+       "values": [
+        "% No Prazo"
+       ],
+       "sort": "desc",
+       "title": "% no prazo por transportadora: vermelho fora da meta",
+       "alt": "% no prazo por transportadora, do maior para o menor; em vermelho, fora da meta",
+       "target": "Meta % No Prazo",
+       "key": "clusteredbarchart-no-prazo-transportadora"
+      },
+      {
+       "type": "clusteredBarChart",
+       "category": "dm_transportadora[Transportadora]",
+       "values": [
+        "Atraso Médio (dias)"
+       ],
+       "sort": "desc",
+       "title": "Atraso médio (dias) por transportadora",
+       "alt": "Atraso médio (dias) por transportadora, do maior para o menor",
+       "key": "clusteredbarchart-atraso-medio-dias-transportado"
+      }
+     ]
+    },
+    {
+     "height": "fill",
+     "visuals": [
+      {
+       "type": "tableEx",
+       "columns": [
+        "dm_transportadora[Transportadora]",
+        "dm_transportadora[Modal]",
+        "% No Prazo",
+        "Entregas",
+        "% Devolução",
+        "Custo Frete",
+        "Atraso Médio (dias)",
+        "Frete por Kg"
+       ],
+       "sortBy": "% No Prazo desc",
+       "title": "Transportadoras comparadas por % no prazo",
+       "alt": "Tabela de transportadoras com % no prazo, entregas, % devolução, custo frete, atraso médio (dias), frete por kg",
+       "highlight": {
+        "column": "% No Prazo",
+        "colorMeasure": "Cor % No Prazo"
+       },
+       "key": "tableex-dm-transportadora-transportadora"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Documentação",
+   "icon": "file-description",
+   "slicers": [],
+   "rows": [
+    {
+     "height": 616,
+     "split": [
+      3,
+      2
+     ],
+     "visuals": [
+      {
+       "type": "tableEx",
+       "key": "medidas",
+       "title": "Medidas",
+       "columns": [
+        "_Documentacao[Pasta]",
+        "_Documentacao[Medida]",
+        "_Documentacao[Descrição]",
+        "_Documentacao[Expressão DAX]"
+       ],
+       "alt": "Catálogo de medidas com pasta, descrição e expressão DAX"
+      },
+      {
+       "type": "tableEx",
+       "key": "cargas",
+       "title": "Cargas",
+       "columns": [
+        "_Cargas[Tabela]",
+        "_Cargas[Descrição]",
+        "_Cargas[Armazenamento]",
+        "_Cargas[Última Carga]"
+       ],
+       "alt": "Tabelas carregadas e data da última carga"
+      }
+     ]
+    }
+   ],
+   "section": "Referência"
+  }
+ ],
+ "updated": "Texto Atualizacao"
+}

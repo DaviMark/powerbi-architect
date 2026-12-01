@@ -6,6 +6,33 @@ Todas as mudanças relevantes do projeto ficam registradas aqui. O formato segue
 
 ## [Não publicado]
 
+## [1.6.0] — 2026-12-01
+### Adicionado
+- **Relatório pronto em um comando.** O `scripts/report.py` recebe a pasta do projeto e o pedido do
+  usuário e entrega as páginas no padrão da casa. Ele lê o modelo e escolhe os KPIs, o principal, a
+  entidade a comparar e o corte. Monta `kpiCard` com tendência e meta, `trend` com o ano anterior e as
+  abas Mês · Trimestre · Ano, `ring`, listas, barras vermelhas fora da meta, a página da entidade
+  comparada e a de documentação. Acrescenta só as medidas que faltam (ano anterior, cores,
+  títulos-conclusão), com descrição e pasta. Depois critica, corrige sozinho o que a crítica encontra
+  (listas e tabelas que não cabem, nomes cortados, cartões apertados), audita e imprime um resumo curto.
+  Na reestilização, todo campo mostrado hoje continua na página, e uma tabela limitada às linhas que
+  cabem ganha uma página com a lista completa.
+- **Amostras que seguem o DAX.** O `scripts/sample_data.py` formata como o Power BI em pt-BR (`91,4%`,
+  `R$ 3,1 mi`), inventa membros plausíveis pelo nome da coluna (regiões, transportadoras, clientes) e
+  valores que seguem o modelo: parte de um total, razão, diferença, crescimento, ano anterior e metas
+  constantes. Assim "vencido ≤ aberto", "custo < receita" e "% = A / B" valem em todo cartão, barra,
+  lista e tabela.
+- `pbir_layout.py`: `"labelWidth"` dá aos nomes de um gráfico de barras a fatia da largura que eles
+  precisam (`maxMarginFactor` do Power BI).
+- Benchmark: o consumo é lido da transcrição de cada execução (`record --transcript`), com os **tokens
+  de trabalho** (o que a tarefa acrescenta além do início fixo do agente), e toda entrega, de qualquer
+  versão, é pontuada com a amostra realista gerada do próprio modelo.
+### Mudado
+- **O `SKILL.md` caiu para cerca de 1.760 tokens** (antes cerca de 3.300). Pedidos de relatório vão
+  direto ao `report.py`, sem ler TMDL, PBIR nem referências antes.
+- No preview, a tabela mostra os mesmos números dos gráficos, na ordem do visual, e o eixo de valores
+  não repete o mesmo rótulo.
+
 ## [1.5.1] — 2026-11-24
 ### Corrigido
 - **Kits no celular sem nenhum achado.** No layout de celular, títulos longos quebram em duas linhas

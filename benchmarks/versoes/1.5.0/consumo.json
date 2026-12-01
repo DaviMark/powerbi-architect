@@ -3,24 +3,32 @@
     "ferramentas": 15,
     "modelo": "Claude Sonnet 5.5",
     "segundos": 147.0,
-    "tokens": 94472
+    "tokens": 94472,
+    "trabalho": 33072,
+    "trabalho_estimado": true
   },
   "s1-logistica-sem": {
     "ferramentas": 3,
     "modelo": "Claude Sonnet 5.5",
     "segundos": 35.0,
-    "tokens": 68489
+    "tokens": 68489,
+    "trabalho": 7089,
+    "trabalho_estimado": true
   },
   "s2-reestilizar-com": {
     "ferramentas": 24,
     "modelo": "Claude Sonnet 5.5",
     "segundos": 301.0,
-    "tokens": 97156
+    "tokens": 97156,
+    "trabalho": 35756,
+    "trabalho_estimado": true
   },
   "s2-reestilizar-sem": {
     "ferramentas": 4,
     "modelo": "Claude Sonnet 5.5",
     "segundos": 34.0,
-    "tokens": 69515
+    "tokens": 69515,
+    "trabalho": 8115,
+    "trabalho_estimado": true
   }
 }
