@@ -801,6 +801,17 @@ def fix(spec: dict, findings: list[dict], keep_all: bool = False, widths: dict |
             drop = row["visuals"][-1] if row["visuals"][-1] is not v else row["visuals"][-2]
             row["visuals"].remove(drop)
             done.append(f"{f['page']}: KPI '{drop.get('label')}' removed so the other cards have room")
+        elif f["kind"] == "truncated" and v.get("type") == "ring":
+            n, cat = (v.get("values") or [None])[0], v.get("category")
+            if n and cat:                                  # names too long for the legend: sorted bars instead
+                key = v.get("key")
+                v.clear()
+                v.update({"type": "clusteredBarChart", "category": cat, "values": [n], "sort": "desc",
+                          "title": f"{label(n)} por {label(col_of(cat)).lower()}",
+                          "alt": f"{label(n)} por {label(col_of(cat)).lower()}, do maior para o menor"})
+                if key:
+                    v["key"] = key
+                done.append(f"{f['page']}: ring of {col_of(cat)} became sorted bars (names were cut)")
         elif f["kind"] == "truncated" and v.get("type") == "clusteredColumnChart":
             v["type"] = "clusteredBarChart"
             done.append(f"{f['page']}: '{v.get('title')}' became a bar chart (labels were cut)")
