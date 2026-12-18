@@ -44,20 +44,22 @@
   "resumo": {
     "com": {
       "execucoes": 2,
-      "requisitos_atendidos": 14,
+      "requisitos_atendidos": 13,
       "requisitos_avaliados": 14,
-      "entregas_completas": 2,
+      "entregas_completas": 1,
       "harmonia_media": 98.0,
       "achados_medios": 3.5,
       "tokens_medios": 96098.0,
       "ferramentas_medias": 12.0,
-      "segundos_medios": 59.2,
+      "segundos_medios": 59.1,
+      "trabalho_medio": 34692.5,
+      "trabalho_estimado": false,
       "por_requisito": {
         "abre": 2,
         "bloqueadores": 2,
         "harmonia": 2,
         "acessivel": 2,
-        "pixel": 2,
+        "pixel": 1,
         "pedido": 2,
         "numeros": 2
       }
@@ -72,6 +74,8 @@
       "tokens_medios": 76183.0,
       "ferramentas_medias": 4.5,
       "segundos_medios": 31.4,
+      "trabalho_medio": 14852.5,
+      "trabalho_estimado": false,
       "por_requisito": {
         "abre": 0,
         "bloqueadores": 0,
@@ -138,8 +142,11 @@
       "consumo": {
         "ferramentas": 11,
         "modelo": "Claude Sonnet 5.5",
-        "segundos": 56.0,
-        "tokens": 92142
+        "modelo_id": "claude-sonnet-5-5",
+        "saida": 6091,
+        "segundos": 55.9,
+        "tokens": 92142,
+        "trabalho": 30738
       },
       "imagens": [
         "s1-logistica-com-p1.png",
@@ -168,7 +175,7 @@
         ],
         "pixel": [
           false,
-          "2 achado(s)"
+          "3 achado(s)"
         ],
         "pedido": [
           true,
@@ -187,7 +194,7 @@
           "IMPORTANT": 15,
           "SUGGESTION": 19
         },
-        "critica": 2,
+        "critica": 3,
         "regras": [
           "PBI006",
           "PBI019",
@@ -202,6 +209,7 @@
         ]
       },
       "critica_detalhe": [
+        "Transportadoras › tableEx: [rows] 4 of 10 rows do not fit (room for 6) — keep the rows that fit (\"top\": 6 with \"sortBy\": \"<measure> desc\", and say it in the title) or make the row \"height\": \"auto\" with \"items\": 10",
         "Visão Geral › : [uneven] gutters of 15, 20 px on one page — use one",
         "Visão Geral › barChart: [sparse] 5 bars with 94 px each (32 is enough) — the card is 500 px for 212 px of bars: make the row \"height\": \"auto\" with \"items\": 5"
       ],
@@ -212,8 +220,11 @@
       "consumo": {
         "ferramentas": 5,
         "modelo": "Claude Sonnet 5.5",
-        "segundos": 34.1,
-        "tokens": 73441
+        "modelo_id": "claude-sonnet-5-5",
+        "saida": 4925,
+        "segundos": 34.0,
+        "tokens": 73441,
+        "trabalho": 12112
       },
       "imagens": [
         "s1-logistica-sem-p1.png",
@@ -281,8 +292,11 @@
       "consumo": {
         "ferramentas": 4,
         "modelo": "Claude Sonnet 5.5",
+        "modelo_id": "claude-sonnet-5-5",
+        "saida": 3777,
         "segundos": 28.7,
-        "tokens": 78925
+        "tokens": 78925,
+        "trabalho": 17593
       },
       "imagens": [
         "s2-reestilizar-sem-p1.png"
@@ -309,8 +323,8 @@
           ""
         ],
         "pixel": [
-          true,
-          ""
+          false,
+          "2 achado(s)"
         ],
         "pedido": [
           true,
@@ -329,13 +343,16 @@
           "IMPORTANT": 0,
           "SUGGESTION": 2
         },
-        "critica": 0,
+        "critica": 2,
         "regras": [
           "PBI034",
           "PBI043"
         ]
       },
-      "critica_detalhe": [],
+      "critica_detalhe": [
+        "Visão Geral › card: [clipped] 1 text(s) spill out of the visual, e.g. '% vencido: 7,1%, abaixo da meta de 15%'",
+        "Visão Geral › card: [clipped] 1 text(s) spill out of the visual, e.g. 'Atraso médio (dias): 9, abaixo da meta d'"
+      ],
       "run": "s2-reestilizar-com",
       "cenario": "s2-reestilizar",
       "nome": "Relatório amador: deixar profissional sem perder informação",
@@ -343,14 +360,17 @@
       "consumo": {
         "ferramentas": 13,
         "modelo": "Claude Sonnet 5.5",
-        "segundos": 62.4,
-        "tokens": 100054
+        "modelo_id": "claude-sonnet-5-5",
+        "saida": 7277,
+        "segundos": 62.3,
+        "tokens": 100054,
+        "trabalho": 38647
       },
       "imagens": [
         "s2-reestilizar-com-p1.png",
         "s2-reestilizar-com-p2.png"
       ],
-      "atendidos": 7,
+      "atendidos": 6,
       "avaliados": 7
     }
   ]

@@ -582,6 +582,13 @@ class Preview:
                 if sel and c:
                     hl[sel.split(".")[-1]] = c
             first = self.labels(cols[0] if cols else None, 14)
+            try:                                           # Power BI sorts the rows by the visual's sort
+                srt = vis["query"]["sortDefinition"]["sort"][0]
+                key = f"{srt['field']['Measure']['Property']}@{cols[0]}"
+                by = dict(zip(self.sample.get("fields", {}).get(cols[0]) or [], self.sample["series"][key]))
+                first = sorted(first, key=lambda x: by.get(x, 0), reverse=srt.get("direction") == "Descending")
+            except (KeyError, IndexError, TypeError):
+                pass
             n_rows = len(first) or 14
             top = self.top_n(v)
             if top:                                        # Power BI's Top N filter keeps only these rows
@@ -594,7 +601,13 @@ class Preview:
                     filled[j] = [html.escape(vals[(r * 7 + j) % len(vals)]) for r in range(n_rows)] if vals else []
                 else:
                     meas = c if not c.startswith("[") else (roles.get("Values") or [None])[0]
-                    raw = self.sample.get("series", {}).get(meas or "") or self.synth(meas, n_rows, offset=j * 3)
+                    by = self.sample.get("series", {}).get(f"{meas}@{cols[0]}") if cols else None
+                    names = self.sample.get("fields", {}).get(cols[0]) or [] if cols else []
+                    if by and names:                   # this measure for these rows: the same number as the charts
+                        d = dict(zip(names, by))
+                        raw = [d.get(x, by[i % len(by)]) for i, x in enumerate(first)]
+                    else:
+                        raw = self.sample.get("series", {}).get(meas or "") or self.synth(meas, n_rows, offset=j * 3)
                     if c.startswith("[") and raw:      # one column per member across: each member its own values
                         digits = 0 if all(float(x).is_integer() for x in raw) else 1
                         raw = [round(x * WOBBLE[(r * 3 + j * 5) % len(WOBBLE)], digits) for r, x in enumerate(raw)]
@@ -697,6 +710,12 @@ class Preview:
         lo, hi = ticks[0], ticks[-1]
         like = self.like(measure)
         tick_text = [fmt(t, like) for t in ticks]
+        pl = parse_like(like)
+        for extra in (1, 2):                       # Power BI never prints the same tick twice: add a decimal
+            if len(set(tick_text)) == len(tick_text) or not pl:
+                break
+            more = f"{pl[0]}1,{'0' * (pl[2] + extra)}{pl[3]}"      # the same pattern with more decimals
+            tick_text = [fmt(t, more) for t in ticks]
         left = 12 + max(len(t) for t in tick_text) * 6.4 + 6
         top, bottom, right = 8, 22, 14
         pw, ph = max(w - left - right, 20), max(body_h - top - bottom, 20)
@@ -838,7 +857,9 @@ class Preview:
             slot = (body_h + 20) / max(len(labels), 1)      # bars share the plot height, as in Power BI
             thick = min(max(slot * (1 - self.inner_padding(vtype)), 6), 24)
             fills = self.bar_colours(objs, len(labels), vals)
-            name_w = min(max((max((len(x) for x in labels), default=4) * 6.6 + 8), 48), 140)
+            factor = lit(prop(objs, "categoryAxis", "maxMarginFactor"))      # Power BI's "max area width", %
+            cap = max(140, (w - 24) * num(factor) / 100) if factor is not None else 140
+            name_w = min(max((max((len(x) for x in labels), default=4) * 6.6 + 8), 48), cap)
             rows = "".join(
                 f'<div style="display:flex;align-items:center;height:{slot:.1f}px">'
                 f'<div style="flex:none;width:{name_w:.0f}px;{lab};white-space:nowrap;overflow:hidden">{html.escape(l)}</div>'

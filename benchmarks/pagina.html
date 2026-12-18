@@ -33,7 +33,7 @@ nav a.plain{color:var(--ink);font-size:12px;letter-spacing:-.01em;opacity:.85}
 h1{font-size:clamp(40px,7vw,80px);line-height:1.05;letter-spacing:-.045em;font-weight:700;margin:0}
 h1 span{color:var(--ink3)}
 .lede{font-size:clamp(19px,2.2vw,24px);line-height:1.35;color:var(--ink2);max-width:720px;margin:22px auto 0;letter-spacing:-.02em;font-weight:400}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:8px 0 104px;border-top:1px solid var(--hair)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;margin:8px 0 104px;border-top:1px solid var(--hair)}
 .stat{padding:36px 12px 0;text-align:center}
 .stat+.stat{border-left:1px solid var(--hair)}
 .stat .cap{font-size:14px;color:var(--ink2);margin-bottom:6px;letter-spacing:-.01em}
@@ -102,7 +102,7 @@ footer .wrap{padding:22px;font-size:12px;color:var(--ink3);line-height:1.6}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 @media (max-width:860px){.compare,.shots,.trio{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.hero{padding:64px 0 44px}nav a.plain{display:none}}
-@media (max-width:560px){.stats{grid-template-columns:1fr}.stat+.stat{border-left:0;border-top:1px solid var(--hair)}.stat{padding:24px 0}.col{padding:28px 22px}.stage,.chart{padding:18px;border-radius:20px}.steps{grid-template-columns:1fr}nav .name{font-size:16px}section{padding-bottom:72px}}
+@media (max-width:560px){nav a.plain,nav .cta{display:none}nav .in{gap:12px;padding:0 16px}.stats{grid-template-columns:1fr}.stat+.stat{border-left:0;border-top:1px solid var(--hair)}.stat{padding:24px 0}.col{padding:28px 22px}.stage,.chart{padding:18px;border-radius:20px}.steps{grid-template-columns:1fr}nav .name{font-size:16px}section{padding-bottom:72px}}
 </style>
 </head>
 <body>
@@ -180,6 +180,7 @@ const DASH = '<svg viewBox="0 0 12 12"><path d="M3 6h6"/></svg>';
 const HALF = '<svg viewBox="0 0 12 12"><path d="M3 6h6"/></svg>';
 let cur = DATA.length - 1, scen = null;
 
+const mil1 = x => x == null ? "—" : (x / 1000).toLocaleString("pt-BR", {minimumFractionDigits: 1, maximumFractionDigits: 1});
 function render() {
   const v = DATA[cur], prev = DATA[cur - 1], c = v.resumo.com, s = v.resumo.sem, P = Math.round(pct(c)), Q = Math.round(pct(s));
   $("#ver").innerHTML = DATA.map((x, i) => `<button role="tab" aria-selected="${i === cur}" class="${i === cur ? "on" : ""}" data-i="${i}">${esc(x.versao)}</button>`).join("");
@@ -190,7 +191,11 @@ function render() {
   $("#stats").innerHTML = [
     ["Requisitos cumpridos", P, "%", `<b>+${gain} pontos</b> sobre a IA sem a skill`],
     ["Entregas completas", c.entregas_completas, `/${c.execucoes}`, `${s.entregas_completas} de ${s.execucoes} sem a skill`],
-    ["Harmonia das páginas", n0(c.harmonia_media), "", `${n0(s.harmonia_media)} sem a skill, de 100`]]
+    ["Harmonia das páginas", n0(c.harmonia_media), "", `${n0(s.harmonia_media)} sem a skill, de 100`],
+    ...(c.trabalho_medio != null ? [["Tokens de trabalho", mil1(c.trabalho_medio), " mil",
+      prev && prev.resumo.com.trabalho_medio
+        ? `<b>${Math.round(100 * c.trabalho_medio / prev.resumo.com.trabalho_medio)}%</b> do consumo da ${esc(prev.versao)}${prev.resumo.com.trabalho_estimado ? " (estimado)" : ""}`
+        : `${mil1(s.trabalho_medio)} mil sem a skill`]] : [])]
     .map(([cap, big, unit, foot]) => `<div class="stat"><div class="cap">${cap}</div><div class="big">${big}<small>${unit}</small></div><div class="foot">${foot}</div></div>`).join("");
   const item = (r, x) => { const k = x.por_requisito[r.id], n = x.execucoes, cls = k === n ? "y" : k ? "p" : "n";
     return `<li><span class="mark ${cls}">${k === n ? CHECK : k ? HALF : DASH}</span><div><b>${esc(r.nome)}</b><span>${esc(r.descricao)}</span></div><em>${k} de ${n}</em></li>`; };
@@ -208,15 +213,20 @@ function render() {
         `<div class="row"><b>${l}</b><span>${fmt(x)}<small>${unit}</small></span></div><div class="track"><i style="width:${100 * (x || 0) / mx}%;background:${col}"></i></div>`).join("")}
       <div class="note">${note}</div></div>`; };
   const ratio = c.tokens_medios && s.tokens_medios ? (c.tokens_medios / s.tokens_medios).toLocaleString("pt-BR", {maximumFractionDigits: 1}) : "—";
-  $("#usage").innerHTML = tile("Tokens por execução", "tokens_medios", "mil", mil, `${ratio}× o consumo sem a skill.`) +
+  const work = c.trabalho_medio != null && s.trabalho_medio != null;
+  $("#usage").innerHTML = (work
+      ? tile("Tokens de trabalho por execução", "trabalho_medio", "mil", mil1,
+             "O que a tarefa acrescenta ao contexto, sem o início fixo do agente (cerca de 61 mil tokens, iguais com e sem a skill)." +
+             (c.trabalho_estimado || s.trabalho_estimado ? " Estimado pelo total, sem a transcrição." : ""))
+      : tile("Tokens por execução", "tokens_medios", "mil", mil, `${ratio}× o consumo sem a skill.`)) +
     tile("Chamadas de ferramenta", "ferramentas_medias", "", n0, "Auditoria, preview e correções.") +
-    tile("Tempo por execução", "segundos_medios", "s", n0, "Ainda em menos de dois minutos.");
+    tile("Tempo por execução", "segundos_medios", "s", n0, "Do pedido ao relatório criticado e auditado.");
   const names = Object.fromEntries(v.requisitos.map(r => [r.id, r.nome]));
-  $("#runs").innerHTML = `<tr><th>Cenário</th><th>Condição</th><th class="n">Requisitos</th><th class="n">Harmonia</th><th class="n">Tokens</th><th>O que faltou</th></tr>` +
+  $("#runs").innerHTML = `<tr><th>Cenário</th><th>Condição</th><th class="n">Requisitos</th><th class="n">Harmonia</th><th class="n">${v.resumo.com.trabalho_medio != null ? "Tokens de trabalho" : "Tokens"}</th><th>O que faltou</th></tr>` +
     v.execucoes.map(x => { const miss = Object.entries(x.requisitos).filter(([, r]) => r[0] === false), ok = x.atendidos === x.avaliados;
       return `<tr><td>${esc(x.nome.split(":")[0])}</td><td>${x.condicao === "com" ? "Com a skill" : "Sem a skill"}</td>
         <td class="n"><span class="tag ${ok ? "ok" : "no"}">${x.atendidos} de ${x.avaliados}</span></td><td class="n">${n0(x.metricas.harmonia_media)}</td>
-        <td class="n">${n0((x.consumo || {}).tokens)}</td>
+        <td class="n">${n0((x.consumo || {}).trabalho ?? (x.consumo || {}).tokens)}</td>
         <td><div class="why">${miss.length ? miss.map(([k, r]) => `${esc(names[k] || k)}${r[1] ? ": " + esc(r[1]) : ""}`).join("<br>") : "Nada."}</div></td></tr>`; }).join("");
   $("#footer").innerHTML = `Medido em ${dt(v.data)}. Uma execução por cenário e condição; diferenças pequenas podem ser acaso.
     Os relatórios não foram abertos no Power BI Desktop: as imagens vêm do preview da skill.

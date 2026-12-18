@@ -5,7 +5,7 @@ Run from the repository root. Python 3.9+; `jsonschema` is optional (schema chec
 Chrome or Chromium is optional (pixel critique and images).
 
     python benchmarks/run.py prepare  [--out .tmp/benchmark]          # 4 workspaces + the prompts
-    python benchmarks/run.py record   <run> --tokens N --tools N --seconds S [--model M]
+    python benchmarks/run.py record   <run> --transcript run.jsonl [--model M]   # or --tokens --tools --seconds
     python benchmarks/run.py score    [--out .tmp/benchmark] [--versao X]  # requirements, metrics, images
     python benchmarks/run.py report                                   # benchmarks/index.html
 
@@ -130,14 +130,51 @@ def results_dir(v: str | None = None) -> Path:
     return BENCH / "versoes" / (v or version())
 
 
-def record(run: str, tokens: int, tools: int, seconds: float, model: str) -> None:
-    d = results_dir()
+def from_transcript(path: Path) -> dict:
+    """Consumption of one agent run, read from its transcript (Claude Code JSONL).
+
+    tokens: the context at the end (what the agent's own report calls tokens). trabalho: what the task
+    added to the context, without the agent's fixed start (system prompt and tool definitions, the same
+    with or without the skill): the part a skill can make smaller. saida: tokens the agent wrote."""
+    rows = [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip()]
+    turns = [r for r in rows if r.get("type") == "assistant" and isinstance(r.get("message"), dict)
+             and r["message"].get("usage")]
+    if not turns:
+        raise SystemExit(f"no assistant turns with usage in {path}")
+    ctx = lambda u: (u.get("input_tokens", 0) + u.get("cache_read_input_tokens", 0)  # noqa: E731
+                     + u.get("cache_creation_input_tokens", 0))
+    seen, uses, outs = set(), 0, 0
+    for t in turns:
+        m = t["message"]
+        if m.get("id") not in seen:                    # one API message may be logged once per content block
+            seen.add(m.get("id"))
+            outs += m["usage"].get("output_tokens", 0)
+        uses += sum(1 for c in m.get("content", []) if isinstance(c, dict) and c.get("type") == "tool_use"
+                    and c.get("name") not in ("SubagentHandback",))
+    first, last = turns[0]["message"]["usage"], turns[-1]["message"]["usage"]
+    final = ctx(last) + last.get("output_tokens", 0)
+    stamps = [r.get("timestamp") for r in rows if r.get("timestamp")]
+    secs = (dt.datetime.fromisoformat(stamps[-1].replace("Z", "+00:00"))
+            - dt.datetime.fromisoformat(stamps[0].replace("Z", "+00:00"))).total_seconds() if len(stamps) > 1 else 0
+    return {"tokens": final, "trabalho": final - ctx(first), "saida": outs, "ferramentas": uses,
+            "segundos": round(secs, 1), "modelo_id": turns[-1]["message"].get("model", "")}
+
+
+def record(run: str, tokens: int | None, tools: int | None, seconds: float | None, model: str,
+           transcript: Path | None = None, v: str | None = None) -> None:
+    d = results_dir(v)
     d.mkdir(parents=True, exist_ok=True)
     f = d / "consumo.json"
     usage = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
-    usage[run] = {"tokens": tokens, "ferramentas": tools, "segundos": round(seconds, 1), "modelo": model}
+    entry = from_transcript(transcript) if transcript else {}
+    entry.update({k: x for k, x in (("tokens", tokens), ("ferramentas", tools),
+                                     ("segundos", None if seconds is None else round(seconds, 1))) if x is not None})
+    entry["modelo"] = model
+    usage[run] = entry
     f.write_text(json.dumps(usage, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print(f"[ok] {run}: {tokens:,} tokens, {tools} tool call(s), {seconds:.0f} s")
+    work = f", {entry['trabalho']:,} de trabalho" if "trabalho" in entry else ""
+    print(f"[ok] {run}: {entry.get('tokens', 0):,} tokens{work}, {entry.get('ferramentas', 0)} tool call(s), "
+          f"{entry.get('segundos', 0):.0f} s")
 
 
 # ---------------------------------------------------------------------- score
@@ -289,6 +326,16 @@ def render_images(folder: Path, sample: dict, dest: Path, prefix: str) -> list[s
     return out
 
 
+def realistic_sample(folder: Path) -> dict:
+    """The same yardstick for every delivery: values that follow the delivered model's formats, targets and
+    DAX (scripts/report.py), never data the agent wrote for itself."""
+    import report as designer
+    try:
+        return designer.sample_for_report(folder)
+    except SystemExit:
+        return {}
+
+
 def score(out: Path, again: str | None = None) -> None:
     """Check every run of the current version, or re-check an earlier one (`again`) with today's checks, so
     that every version on the page is measured with the same yardstick."""
@@ -320,7 +367,7 @@ def score(out: Path, again: str | None = None) -> None:
             continue
         s = by_id[r["cenario"]]
         folder = Path(r["pasta"])
-        sample = json.loads(Path(r["amostra"]).read_text(encoding="utf-8"))
+        sample = realistic_sample(folder)
         res = score_run(s, folder, sample, legacy_fields)
         res.update({"run": r["run"], "cenario": s["id"], "nome": s["nome"], "condicao": r["condicao"],
                     "consumo": usage.get(r["run"]), "imagens": render_images(folder, sample, d / "imagens", r["run"])})
@@ -340,6 +387,8 @@ def score(out: Path, again: str | None = None) -> None:
             "harmonia_media": round(sum(x["metricas"]["harmonia_media"] for x in rs) / len(rs), 1) if rs else 0,
             "achados_medios": round(sum(sum(x["metricas"]["achados"].values()) for x in rs) / len(rs), 1) if rs else 0,
             "tokens_medios": avg("tokens"), "ferramentas_medias": avg("ferramentas"), "segundos_medios": avg("segundos"),
+            "trabalho_medio": avg("trabalho") if us and all("trabalho" in u for u in us) else None,
+            "trabalho_estimado": any(u.get("trabalho_estimado") for u in us),
             "por_requisito": {k: sum(1 for x in rs if x["requisitos"][k][0]) for k, _, _ in REQUIREMENTS},
         }
     measured = dt.date.today().isoformat()
@@ -426,10 +475,13 @@ def main() -> int:
     p.add_argument("--out", type=Path, default=ROOT / ".tmp" / "benchmark")
     r = sub.add_parser("record")
     r.add_argument("run")
-    r.add_argument("--tokens", type=int, required=True)
-    r.add_argument("--tools", type=int, required=True)
-    r.add_argument("--seconds", type=float, required=True)
+    r.add_argument("--transcript", type=Path, help="the run's transcript (Claude Code JSONL): tokens, work tokens, "
+                   "tool calls and time are read from it")
+    r.add_argument("--tokens", type=int)
+    r.add_argument("--tools", type=int)
+    r.add_argument("--seconds", type=float)
     r.add_argument("--model", default="")
+    r.add_argument("--versao", help="record into an earlier version's results")
     s = sub.add_parser("score")
     s.add_argument("--out", type=Path, default=ROOT / ".tmp" / "benchmark")
     s.add_argument("--versao", help="re-check the saved runs of an earlier version with the current checks")
@@ -438,7 +490,9 @@ def main() -> int:
     if a.cmd == "prepare":
         prepare(a.out)
     elif a.cmd == "record":
-        record(a.run, a.tokens, a.tools, a.seconds, a.model)
+        if not a.transcript and None in (a.tokens, a.tools, a.seconds):
+            ap.error("record needs --transcript, or --tokens, --tools and --seconds")
+        record(a.run, a.tokens, a.tools, a.seconds, a.model, a.transcript, a.versao)
     elif a.cmd == "score":
         score(a.out, a.versao)
     else:

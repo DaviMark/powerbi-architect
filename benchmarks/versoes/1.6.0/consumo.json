@@ -1,0 +1,38 @@
+{
+  "s1-logistica-com": {
+    "ferramentas": 3,
+    "modelo": "Claude Sonnet 5.5",
+    "modelo_id": "claude-sonnet-5-5",
+    "saida": 1073,
+    "segundos": 10.9,
+    "tokens": 67263,
+    "trabalho": 6021
+  },
+  "s1-logistica-sem": {
+    "ferramentas": 3,
+    "modelo": "Claude Sonnet 5.5",
+    "modelo_id": "claude-sonnet-5-5",
+    "saida": 4486,
+    "segundos": 29.4,
+    "tokens": 72807,
+    "trabalho": 11640
+  },
+  "s2-reestilizar-com": {
+    "ferramentas": 3,
+    "modelo": "Claude Sonnet 5.5",
+    "modelo_id": "claude-sonnet-5-5",
+    "saida": 1151,
+    "segundos": 12.3,
+    "tokens": 68465,
+    "trabalho": 7220
+  },
+  "s2-reestilizar-sem": {
+    "ferramentas": 7,
+    "modelo": "Claude Sonnet 5.5",
+    "modelo_id": "claude-sonnet-5-5",
+    "saida": 8004,
+    "segundos": 57.4,
+    "tokens": 90642,
+    "trabalho": 29472
+  }
+}
